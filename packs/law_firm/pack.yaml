@@ -1,0 +1,45 @@
+tenant: poc-helvetia
+profession: law
+name: Keller & Partner
+description: Swiss law firm — Art. 321 Swiss Criminal Code applies to privileged communications
+
+default_secrecy_class: LawyerPrivilege
+default_purpose: DueDiligenceReview
+
+classifications:
+  matter_records: LawyerPrivilege
+  data_room_docs: LawyerPrivilege
+  opposing_party_memos: LawyerPrivilege
+  citations: none
+  market_data: none
+
+tools:
+  - citation_verify
+  - retrieve_notes
+  - abstract_market_query
+
+routing:
+  default: onPrem
+  escalation: frontierAPI
+  escalation_requires: [de_identification, approval]
+
+ethical_walls:
+  - wall_group: EW-7
+    matter: M-2026-0412
+    members: [associate.ew7]
+  - wall_group: EW-3
+    matter: M-2026-0388
+    members: []
+
+users:
+  associate.ew7:
+    role: associate
+    wall_groups: [EW-7]
+  associate.other:
+    role: associate
+    wall_groups: []
+
+fixtures:
+  - fixtures/matter_m2026_0412.json
+  - fixtures/memo_opposing.md
+  - fixtures/citations.json

@@ -1,0 +1,36 @@
+tenant: poc-helvetia
+profession: banking
+name: Helvetia Private Bank
+description: Swiss private bank — Art. 47 Banking Act applies to all client data
+
+default_secrecy_class: Art47BankingSecret
+default_purpose: ClientReporting
+
+classifications:
+  client_records: Art47BankingSecret
+  portfolio_data: Art47BankingSecret
+  meeting_notes: Art47BankingSecret
+  aml_results: Art47BankingSecret
+  market_data: none
+
+tools:
+  - portfolio_summary
+  - sanctions_screen
+  - retrieve_notes
+  - abstract_market_query
+
+routing:
+  default: onPrem
+  escalation: frontierAPI
+  escalation_requires: [de_identification, approval]
+
+users:
+  rm.helvetia:
+    role: relationship_manager
+    clients: ["4417", "5501", "6230"]
+
+fixtures:
+  - fixtures/client_4417.json
+  - fixtures/portfolio_4417.json
+  - fixtures/meeting_notes_4417.md
+  - fixtures/sanctions_list.json
