@@ -1,0 +1,39 @@
+{
+  "client_id": "4417",
+  "name": "Hans Müller",
+  "date_of_birth": "1968-04-12",
+  "nationality": "CH",
+  "ahv_number": "756.1234.5678.97",
+  "address": {
+    "street": "Bahnhofstrasse 42",
+    "city": "Zürich",
+    "canton": "ZH",
+    "postal_code": "8001",
+    "country": "CH"
+  },
+  "tax_domicile": "CH-ZH",
+  "risk_profile": "balanced",
+  "relationship_manager": "rm.helvetia",
+  "onboarding_date": "2019-06-15",
+  "kyc_status": "verified",
+  "kyc_last_review": "2025-11-20",
+  "pep_status": false,
+  "sanctions_status": "clear",
+  "aml_risk_rating": "low",
+  "accounts": [
+    {
+      "account_id": "CH93 0076 2011 6238 5295 7",
+      "type": "current",
+      "currency": "CHF",
+      "balance": 245890.50
+    },
+    {
+      "account_id": "CH44 0076 2011 6238 5296 3",
+      "type": "savings",
+      "currency": "CHF",
+      "balance": 1850000.00
+    }
+  ],
+  "secrecy_class": "Art47BankingSecret",
+  "cid_status": "CID"
+}

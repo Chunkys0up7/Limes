@@ -1,7 +1,7 @@
 export interface LimesStampEvent {
   type: "limes.stamp";
-  stage: "classify" | "policy" | "leakguard" | "route" | "tool" | "output_scan" | "finish";
-  label: string;
+  stage: string;
+  status: string;
   detail: Record<string, unknown>;
 }
 
@@ -9,15 +9,13 @@ export interface LimesEgressEvent {
   type: "limes.egress";
   allowed: boolean;
   endpoint: string;
-  reason?: string;
+  duties?: string[];
+  reasons?: string[];
 }
 
 export interface LimesBlockedEvent {
   type: "limes.blocked";
-  reason_code: string;
-  policy_rule: string;
-  trace_id: string;
-  suggestion?: string;
+  reasons: string[];
 }
 
 export interface LimesApprovalEvent {
@@ -33,3 +31,46 @@ export type LimesCustomEvent =
   | LimesEgressEvent
   | LimesBlockedEvent
   | LimesApprovalEvent;
+
+export interface AguiEvent {
+  type: string;
+  runId?: string;
+  threadId?: string;
+  messageId?: string;
+  content?: string;
+  name?: string;
+  value?: LimesCustomEvent;
+  snapshot?: {
+    stamps?: LimesStampEvent[];
+    policy?: { allow: boolean; duties: string[]; deny_reasons: string[] };
+    audit_record_id?: string;
+  };
+  toolCallId?: string;
+  toolCallName?: string;
+  auditRecordId?: string;
+}
+
+export const STAMP_LABELS: Record<string, string> = {
+  classify: "CLASSIFY",
+  leak_guard: "LEAK GUARD",
+  route: "ROUTE",
+  plan: "PLAN",
+  policy: "POLICY",
+  tool: "TOOL",
+  approval: "APPROVAL",
+  output_scan: "OUTPUT SCAN",
+  finish: "FINISH",
+  blocked: "BLOCKED",
+  read: "READ",
+};
+
+export const STAMP_COLORS: Record<string, { bg: string; text: string }> = {
+  done: { bg: "bg-limes-teal/10", text: "text-limes-teal" },
+  allow: { bg: "bg-limes-green/10", text: "text-limes-green" },
+  deny: { bg: "bg-limes-maroon/10", text: "text-limes-maroon" },
+  blocked: { bg: "bg-limes-maroon/10", text: "text-limes-maroon" },
+  redacted: { bg: "bg-amber-100", text: "text-amber-800" },
+  clean: { bg: "bg-limes-green/10", text: "text-limes-green" },
+  approved: { bg: "bg-limes-green/10", text: "text-limes-green" },
+  denied: { bg: "bg-limes-maroon/10", text: "text-limes-maroon" },
+};

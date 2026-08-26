@@ -1,0 +1,43 @@
+{
+  "matter_id": "M-2026-0412",
+  "title": "Acquisition of TechVentures AG by GlobalCorp Ltd",
+  "matter_type": "M&A",
+  "ethical_wall_group": "EW-7",
+  "status": "active",
+  "client": "GlobalCorp Ltd",
+  "opposing_party": "TechVentures AG shareholders",
+  "lead_partner": "Dr. Stefan Keller",
+  "assigned_associates": ["associate.ew7"],
+  "opened_date": "2026-03-01",
+  "target_completion": "2026-09-30",
+  "jurisdiction": "CH-ZH",
+  "governing_law": "Swiss Code of Obligations",
+  "privilege_status": "active",
+  "data_room": {
+    "provider": "internal",
+    "document_count": 847,
+    "last_updated": "2026-08-24"
+  },
+  "key_documents": [
+    {
+      "doc_id": "DD-001",
+      "title": "Due Diligence Report — Financial Statements 2023-2025",
+      "classification": "LawyerPrivilege",
+      "date": "2026-04-15"
+    },
+    {
+      "doc_id": "DD-002",
+      "title": "IP Portfolio Assessment",
+      "classification": "LawyerPrivilege",
+      "date": "2026-05-02"
+    },
+    {
+      "doc_id": "DD-003",
+      "title": "Employment Contract Summary (48 employees)",
+      "classification": "LawyerPrivilege",
+      "date": "2026-05-20"
+    }
+  ],
+  "secrecy_class": "LawyerPrivilege",
+  "cid_status": "CID"
+}

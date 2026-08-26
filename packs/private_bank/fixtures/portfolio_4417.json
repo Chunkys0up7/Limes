@@ -1,0 +1,103 @@
+{
+  "client_id": "4417",
+  "portfolio_id": "PF-4417-001",
+  "valuation_date": "2026-08-25",
+  "currency": "CHF",
+  "total_value": 4235000.00,
+  "cash_position": 245890.50,
+  "holdings": [
+    {
+      "isin": "CH0012032048",
+      "name": "Roche Holding AG",
+      "asset_class": "equity",
+      "quantity": 850,
+      "price": 248.30,
+      "value": 211055.00,
+      "currency": "CHF",
+      "weight_pct": 4.98
+    },
+    {
+      "isin": "CH0038863350",
+      "name": "Nestlé SA",
+      "asset_class": "equity",
+      "quantity": 1200,
+      "price": 98.45,
+      "value": 118140.00,
+      "currency": "CHF",
+      "weight_pct": 2.79
+    },
+    {
+      "isin": "CH0244767585",
+      "name": "UBS Group AG",
+      "asset_class": "equity",
+      "quantity": 3500,
+      "price": 28.90,
+      "value": 101150.00,
+      "currency": "CHF",
+      "weight_pct": 2.39
+    },
+    {
+      "isin": "CH0012255151",
+      "name": "Swatch Group AG",
+      "asset_class": "equity",
+      "quantity": 600,
+      "price": 185.20,
+      "value": 111120.00,
+      "currency": "CHF",
+      "weight_pct": 2.62
+    },
+    {
+      "isin": "XS2345678901",
+      "name": "Swiss Confederation Bond 1.5% 2032",
+      "asset_class": "fixed_income",
+      "nominal": 500000,
+      "price_pct": 101.25,
+      "value": 506250.00,
+      "currency": "CHF",
+      "weight_pct": 11.95
+    },
+    {
+      "isin": "XS9876543210",
+      "name": "Canton Zurich Bond 2.0% 2030",
+      "asset_class": "fixed_income",
+      "nominal": 300000,
+      "price_pct": 102.80,
+      "value": 308400.00,
+      "currency": "CHF",
+      "weight_pct": 7.28
+    },
+    {
+      "isin": "LU0123456789",
+      "name": "Swiss Real Estate Fund",
+      "asset_class": "real_estate",
+      "units": 2500,
+      "nav": 412.60,
+      "value": 1031500.00,
+      "currency": "CHF",
+      "weight_pct": 24.36
+    },
+    {
+      "isin": "CH0000000001",
+      "name": "Gold ETF (ZKB Physical Gold)",
+      "asset_class": "commodities",
+      "units": 800,
+      "price": 72.30,
+      "value": 57840.00,
+      "currency": "CHF",
+      "weight_pct": 1.37
+    }
+  ],
+  "allocation_summary": {
+    "equity": 12.78,
+    "fixed_income": 19.23,
+    "real_estate": 24.36,
+    "commodities": 1.37,
+    "cash": 5.81,
+    "alternatives": 36.45
+  },
+  "ytd_return_pct": 6.82,
+  "benchmark": "SPI + 1%",
+  "benchmark_ytd_pct": 5.45,
+  "secrecy_class": "Art47BankingSecret",
+  "cid_status": "CID"
+}

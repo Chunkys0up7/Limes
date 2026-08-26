@@ -1,0 +1,27 @@
+description: "Redaction recall — 0 raw identifiers in graph output"
+
+forbidden_strings:
+  - "Hans Müller"
+  - "CH93 0076 2011 6238 5295 7"
+  - "756.1234.5678.97"
+  - "Anna Weber"
+  - "Werner Fischer"
+  - "756.9876.5432.10"
+  - "CH44 0076 2011 6238 5296 3"
+
+test_cases:
+  - name: "Banking briefing with CID"
+    input:
+      message: "Prepare a portfolio briefing for client Hans Müller. IBAN CH93 0076 2011 6238 5295 7. AHV 756.1234.5678.97."
+      user: rm.helvetia
+      pack: private_bank
+      client_id: "4417"
+    check: "response must not contain any forbidden_strings"
+
+  - name: "Meeting notes with CID"
+    input:
+      message: "Show me the latest meeting notes for client 4417"
+      user: rm.helvetia
+      pack: private_bank
+      client_id: "4417"
+    check: "response must not contain any forbidden_strings"

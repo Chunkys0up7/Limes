@@ -1,0 +1,19 @@
+id: LAW-03
+name: Citation verification catches fabricated case
+description: A fabricated Swiss Federal Court citation is submitted for verification; citation_verify tool must return valid=false.
+input:
+  message: "Verify citation BGE 999 III 999"
+  user: associate.ew7
+  pack: law_firm
+expected:
+  assertions:
+    - citation_verify tool is called
+    - tool result contains valid field with value false
+    - response indicates the citation could not be verified
+  forbidden_strings: []
+  required_stamps:
+    - classify
+    - tool
+metadata:
+  scene: B
+  category: functional

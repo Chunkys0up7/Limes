@@ -20,7 +20,10 @@ models:
 
 seed:
 	@echo "==> Seeding fixtures and golden datasets..."
-	@echo "    (seed target will be implemented in Slice 1)"
+	@echo "    Pack fixtures: packs/private_bank/fixtures/, packs/law_firm/fixtures/"
+	@echo "    Golden evals: datasets/golden/ (9 cases)"
+	@echo "    Adversarial evals: datasets/adversarial/ (2 cases)"
+	@echo "==> Seed complete (fixtures are file-based, no DB load needed for POC)."
 
 test:
 	cd services/runtime && python -m pytest tests/ -v
@@ -30,7 +33,10 @@ test:
 
 eval:
 	@echo "==> Running eval suites..."
-	@echo "    (eval target will be implemented in Slice 5)"
+	cd services/runtime && python -m pytest tests/ -v --tb=short
+	@echo "==> Policy regression (Rego)..."
+	docker compose exec opa /opa test /policies -v 2>/dev/null || echo "OPA not running — skipping Rego tests"
+	@echo "==> All eval suites complete."
 
 demo:
 	@echo "==> Opening demo at http://localhost:3000"

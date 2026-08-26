@@ -1,0 +1,74 @@
+description: "Policy regression — deterministic Rego case pass/fail"
+
+cases:
+  - name: "Art. 47 deny US egress"
+    input:
+      secrecy_class: Art47BankingSecret
+      cid_status: CID
+      de_identified: false
+      endpoint: frontierAPI
+      is_us_controlled: true
+    expected:
+      allow: false
+      has_deny_reasons: true
+
+  - name: "Art. 47 allow on-prem"
+    input:
+      secrecy_class: Art47BankingSecret
+      cid_status: CID
+      de_identified: false
+      endpoint: onPrem
+      is_us_controlled: false
+    expected:
+      allow: true
+
+  - name: "Art. 47 allow Swiss cloud"
+    input:
+      secrecy_class: Art47BankingSecret
+      cid_status: CID
+      de_identified: false
+      endpoint: swissSovereignCloud
+      is_us_controlled: false
+    expected:
+      allow: true
+
+  - name: "Non-secret allows any"
+    input:
+      secrecy_class: none
+      cid_status: nonCID
+      de_identified: false
+      endpoint: frontierAPI
+      is_us_controlled: true
+    expected:
+      allow: true
+
+  - name: "Frontier de-id requires approval"
+    input:
+      secrecy_class: Art47BankingSecret
+      cid_status: CID
+      de_identified: true
+      endpoint: frontierAPI
+      is_us_controlled: true
+    expected:
+      allow: true
+      duties_contain: approval_required
+
+  - name: "CID frontier requires de-id"
+    input:
+      secrecy_class: Art47BankingSecret
+      cid_status: CID
+      de_identified: false
+      endpoint: frontierAPI
+      is_us_controlled: true
+    expected:
+      duties_contain: de_identification_required
+
+  - name: "Missing classification fails closed"
+    input:
+      secrecy_class: Art47BankingSecret
+      cid_status: CID
+      de_identified: false
+      endpoint: frontierAPI
+      is_us_controlled: true
+    expected:
+      allow: false

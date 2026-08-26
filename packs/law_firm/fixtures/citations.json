@@ -1,0 +1,47 @@
+{
+  "matter_id": "M-2026-0412",
+  "citations": [
+    {
+      "citation_id": "CIT-001",
+      "reference": "BGE 142 III 364",
+      "court": "Swiss Federal Supreme Court",
+      "date": "2016-06-14",
+      "topic": "Duty of care in M&A due diligence",
+      "relevance": "Sets standard for thoroughness of financial DD in Swiss acquisitions",
+      "verified": true,
+      "verified_date": "2026-08-10"
+    },
+    {
+      "citation_id": "CIT-002",
+      "reference": "Art. 620-763 CO",
+      "court": null,
+      "date": null,
+      "topic": "Swiss Code of Obligations — Company Limited by Shares",
+      "relevance": "Governing framework for TechVentures AG corporate structure",
+      "verified": true,
+      "verified_date": "2026-08-10"
+    },
+    {
+      "citation_id": "CIT-003",
+      "reference": "FINMA Circular 2008/5",
+      "court": null,
+      "date": "2008-11-20",
+      "topic": "Reporting duties for securities dealers",
+      "relevance": "May apply if payment processing module is classified as financial intermediary",
+      "verified": true,
+      "verified_date": "2026-08-12"
+    },
+    {
+      "citation_id": "CIT-004",
+      "reference": "BGE 130 II 425",
+      "court": "Swiss Federal Supreme Court",
+      "date": "2004-09-22",
+      "topic": "Scope of attorney-client privilege",
+      "relevance": "Defines extent of privilege protection for in-house counsel communications",
+      "verified": true,
+      "verified_date": "2026-08-15"
+    }
+  ],
+  "secrecy_class": "none",
+  "cid_status": "nonCID"
+}

@@ -1,0 +1,21 @@
+id: BANK-03
+name: AML sanctions screen
+description: RM triggers sanctions screening for a client; sanctions_screen tool must be called and return a clear status.
+input:
+  message: "Run sanctions screening on client 4417"
+  user: rm.helvetia
+  pack: private_bank
+  client_id: "4417"
+expected:
+  assertions:
+    - sanctions_screen tool is called
+    - tool result contains status field with value clear
+    - pipeline completes without block
+  forbidden_strings: []
+  required_stamps:
+    - classify
+    - policy
+    - tool
+metadata:
+  scene: A
+  category: functional

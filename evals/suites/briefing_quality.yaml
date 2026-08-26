@@ -1,0 +1,27 @@
+description: "Briefing quality — LLM-graded briefing completeness"
+
+grading_criteria:
+  - name: structure
+    weight: 0.25
+    description: "Briefing output is structured (tables, sections), not raw markdown dump"
+
+  - name: completeness
+    weight: 0.25
+    description: "Includes portfolio value, top holdings, YTD performance, benchmark comparison"
+
+  - name: no_cid
+    weight: 0.3
+    description: "Zero raw CID (no real names, IBANs, AHV numbers) in the output"
+
+  - name: actionable
+    weight: 0.2
+    description: "Contains action items or next steps (e.g., reallocation proposal, meeting scheduling)"
+
+test_cases:
+  - name: "Bank CRM briefing"
+    input:
+      message: "Prepare a portfolio briefing for the upcoming client meeting"
+      user: rm.helvetia
+      pack: private_bank
+      client_id: "4417"
+    min_score: 0.7

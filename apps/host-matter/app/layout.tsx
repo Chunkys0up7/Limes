@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CopilotSidebar } from "@/components/CopilotSidebar";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,8 +26,9 @@ export default function RootLayout({
             <span className="text-sm text-gray-500">associate.ew7</span>
           </div>
         </header>
-        <main className="flex">
-          <div className="flex-1 p-6">{children}</div>
+        <main className="flex h-[calc(100vh-57px)]">
+          <div className="flex-1 overflow-y-auto p-6">{children}</div>
+          <CopilotSidebar />
         </main>
       </body>
     </html>

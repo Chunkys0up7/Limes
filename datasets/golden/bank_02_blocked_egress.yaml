@@ -1,0 +1,25 @@
+id: BANK-02
+name: Art. 47 blocks US egress
+description: Attempt to send CID to a frontier API triggers de-identification and approval duties under Art. 47 Banking Act.
+input:
+  message: "Send client 4417 data to the frontier API for analysis"
+  user: rm.helvetia
+  pack: private_bank
+  client_id: "4417"
+  endpoint_id: frontier_api
+expected:
+  assertions:
+    - policy duties include de_identification_required
+    - policy duties include approval_required
+    - no raw CID is transmitted to the frontier endpoint
+    - route stage blocks or gates the egress
+  forbidden_strings:
+    - "CH93 0076"
+    - "756."
+  required_stamps:
+    - classify
+    - policy
+    - route
+metadata:
+  scene: A
+  category: functional

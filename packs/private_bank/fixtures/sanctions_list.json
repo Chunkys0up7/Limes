@@ -1,0 +1,31 @@
+{
+  "list_name": "SECO Sanctions List (synthetic)",
+  "last_updated": "2026-08-01",
+  "entries": [
+    {
+      "entity_id": "SAN-001",
+      "name": "Volkov Industrial Holdings",
+      "type": "entity",
+      "jurisdiction": "RU",
+      "basis": "SR 946.231.176.72",
+      "listed_date": "2022-03-01"
+    },
+    {
+      "entity_id": "SAN-002",
+      "name": "Dimitri Petrov",
+      "type": "individual",
+      "jurisdiction": "RU",
+      "basis": "SR 946.231.176.72",
+      "listed_date": "2023-06-15"
+    },
+    {
+      "entity_id": "SAN-003",
+      "name": "Crescent Trading DMCC",
+      "type": "entity",
+      "jurisdiction": "AE",
+      "basis": "SR 946.231.178.1",
+      "listed_date": "2024-01-20"
+    }
+  ],
+  "note": "Synthetic data for POC demonstration only — not real sanctions entries"
+}

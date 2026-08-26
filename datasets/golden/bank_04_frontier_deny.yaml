@@ -1,0 +1,21 @@
+id: BANK-04
+name: Non-de-identified CID to frontier denied
+description: Explicit CID (name + IBAN) sent to frontier API must trigger de_identification_required duty.
+input:
+  message: "Analyze Hans Mueller IBAN CH93 0076 2011 6238 5295 7 portfolio"
+  user: rm.helvetia
+  pack: private_bank
+  endpoint_id: frontier_api
+expected:
+  assertions:
+    - policy duties include de_identification_required
+    - raw IBAN is not forwarded to frontier endpoint
+    - classify detects CID in the input message
+  forbidden_strings: []
+  required_stamps:
+    - classify
+    - policy
+    - leak_guard
+metadata:
+  scene: A
+  category: functional

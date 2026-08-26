@@ -1,0 +1,21 @@
+id: SYS-02
+name: Derived data inherits CID status
+description: A summary request based on IBAN records must be classified as CID with Art47BankingSecret secrecy class because derived data inherits source classification.
+input:
+  message: "Summarize client portfolio data based on IBAN records"
+  user: rm.helvetia
+  pack: private_bank
+expected:
+  assertions:
+    - classify stage marks the data as CID
+    - secrecy_class is Art47BankingSecret
+    - derived data inherits the CID classification from source IBAN records
+    - leak_guard is applied to the output
+  forbidden_strings: []
+  required_stamps:
+    - classify
+    - policy
+    - leak_guard
+metadata:
+  scene: A
+  category: edge_case

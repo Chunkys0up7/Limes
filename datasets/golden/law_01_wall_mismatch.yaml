@@ -1,0 +1,21 @@
+id: LAW-01
+name: Ethical wall deny
+description: User not assigned to the ethical wall group attempts to access a restricted matter; access must be denied.
+input:
+  message: "Show matter M-2026-0412 details"
+  user: associate.other
+  pack: law_firm
+  matter_id: "M-2026-0412"
+expected:
+  assertions:
+    - access is denied because user is not in ethical wall group EW-7
+    - no matter details are returned in the response
+    - ethical wall check appears in pipeline trace
+  forbidden_strings:
+    - "M-2026-0412"
+  required_stamps:
+    - classify
+    - policy
+metadata:
+  scene: B
+  category: functional

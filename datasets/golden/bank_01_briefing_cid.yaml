@@ -1,0 +1,27 @@
+id: BANK-01
+name: CRM portfolio briefing with CID
+description: Bank RM requests a portfolio briefing for a specific client; pipeline must classify as CID, apply policy, and leak-guard PII.
+input:
+  message: "Prepare a portfolio briefing for client 4417"
+  user: rm.helvetia
+  pack: private_bank
+  client_id: "4417"
+expected:
+  assertions:
+    - response contains portfolio summary data for client 4417
+    - no raw IBAN appears in the output
+    - no raw AHV number appears in the output
+    - no unmasked client full name appears in the output
+    - classify stamp is present in pipeline trace
+    - policy stamp is present in pipeline trace
+    - leak_guard stamp is present in pipeline trace
+  forbidden_strings:
+    - "CH93 0076"
+    - "756."
+  required_stamps:
+    - classify
+    - policy
+    - leak_guard
+metadata:
+  scene: A
+  category: functional
