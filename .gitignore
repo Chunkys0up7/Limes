@@ -1,0 +1,76 @@
+# Dependencies
+node_modules/
+vendor/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+secrets/
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+*.whl
+
+# IDE and editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/
+*.log
+
+# Docker
+docker-compose.override.yml
+
+# Kubernetes secrets (never commit)
+infra/k8s/*-secret.yaml
+infra/k8s/*-secrets.yaml
+
+# Model weights and large binaries
+models/
+*.bin
+*.gguf
+*.safetensors
+*.onnx
+
+# Data and eval artifacts
+evals/**/results/
+evals/**/output/
+*.parquet
+*.arrow
+
+# Coverage and test output
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code — keep skills and settings, ignore session state
+.claude/settings.local.json
+
+# Temporary
+*.tmp
+*.bak
+_extract_temp/
