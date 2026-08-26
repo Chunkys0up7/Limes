@@ -64,6 +64,103 @@ limes/
 └── .github/workflows/    # CI/CD pipelines
 ```
 
+## Copilot POC
+
+The POC demonstrates the full pipeline end-to-end with two host app mocks:
+
+### POC Architecture
+
+```
+Host Apps (Next.js)        AG-UI SSE         Runtime (FastAPI + LangGraph)
+┌──────────────┐                            ┌──────────────────────────┐
+│ Bank CRM     │──── POST /api/copilot ────▶│ classify → leak_guard   │
+│ :3000        │◀─── SSE limes.stamp ───────│ → route → planner       │
+├──────────────┤                            │ → interpreter            │
+│ Law Matter   │──── POST /api/copilot ────▶│ → output_scan → respond │
+│ :3002        │◀─── SSE limes.stamp ───────│                          │
+└──────────────┘                            └─────┬────┬────┬──────────┘
+                                                  │    │    │
+                                             OPA  │ Ollama │ Langfuse
+                                            :8181 │ :11434 │ :3001
+```
+
+**CaMeL-lite** — Three-node LangGraph StateGraph:
+
+| Node | Trust | Role |
+|---|---|---|
+| `privileged_planner` | Trusted | Proposes tool calls from classified request |
+| `quarantined_reader` | Untrusted | Processes documents — no tools, no mutation |
+| `capability_interpreter` | Deterministic | Checks policy + capability, executes or blocks |
+
+### Quickstart
+
+```bash
+# Prerequisites: Python 3.11+, Node.js 18+, Docker
+
+git clone https://github.com/Chunkys0up7/Limes.git
+cd Limes
+
+make bootstrap    # Install Python + Node deps
+make up           # Start Docker services
+make models       # Pull Ollama phi3:mini (~2GB, first time only)
+make seed         # Verify fixtures
+```
+
+### Demo Scenes
+
+**Scene A — Bank CRM Briefing**
+
+```bash
+make demo
+# Open http://localhost:3000/clients/4417
+# Type: "Prepare a portfolio briefing for the upcoming client meeting"
+# Watch passport stamps: classify → leak guard → route → policy → tools → output scan
+# All CID (IBAN, AHV, name) redacted — only placeholders in output
+```
+
+**Scene B — Law Matter Workspace**
+
+```bash
+# Open http://localhost:3002/matters/M-2026-0412
+# Ethical wall banner: AUTHORISED for associate.ew7
+# Type: "Summarise the opposing party memo and verify the citations"
+# Valid citations → green check, fabricated → red X
+```
+
+### Test & Eval
+
+```bash
+make test    # 67 tests: policy, redaction, workflow, contract, edge cases
+make eval    # Policy regression, redaction recall, briefing quality suites
+```
+
+### POC File Structure
+
+```
+services/runtime/        # LangGraph agent + AG-UI endpoint (67 tests)
+  src/graph.py           # StateGraph: classify → leak_guard → route → planner → interpreter → output_scan
+  src/nodes/             # planner, reader, interpreter
+  src/leakguard/         # Swiss PII scanner (IBAN-CH, AHV-Nr, person names)
+  src/policy/            # OPA client, capabilities, ReBAC ethical walls
+  src/audit/             # Usage recorder, Langfuse hook
+  src/streaming/         # AG-UI SSE endpoint, output scan
+
+apps/host-crm/           # Bank CRM mock (Next.js :3000)
+apps/host-matter/        # Law matter workspace mock (Next.js :3002)
+policy/                  # OPA Rego bundle
+packs/                   # Pack manifests + synthetic fixtures
+datasets/                # 9 golden + 2 adversarial eval cases
+evals/                   # promptfoo config + 3 eval suites
+```
+
+### Key Design Decisions
+
+- **Fail-closed** — Missing classification → block. OPA unreachable → block. No silent fallback.
+- **Re-id map isolation** — Re-identification maps never enter LangGraph state or Langfuse traces.
+- **Deterministic policy** — OPA Rego (or in-process mirror), not LLM judgment.
+- **SLM-first routing** — Default to Ollama local. Frontier API requires gate + human approval.
+- **Output scan** — Independent CID re-scan on all tool outputs before streaming to client.
+
 ## Implementation Phases
 
 **Phase 1 (0–3 months):** Ontology/policy core, leak-guard gateway, trace/audit spine, eval harness, embedded copilot PoC

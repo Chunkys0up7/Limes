@@ -59,7 +59,10 @@ def scan_and_redact(text: str) -> ScanResult:
         name = _extract_person_name(m.group())
         if name is None:
             continue
-        name_start = text.index(name, m.start())
+        try:
+            name_start = text.index(name, m.start())
+        except ValueError:
+            continue
         name_end = name_start + len(name)
         if _overlaps(name_start, name_end, replacements):
             continue

@@ -36,6 +36,13 @@ PACK_CONFIGS = {
 
 def classify_node(state: LimesState) -> dict:
     user_input = state.get("user_input", "")
+    if not user_input or not user_input.strip():
+        return {
+            "classification": None,
+            "stamps": [{"stage": "classify", "status": "error", "detail": {"error": "empty_message"}}],
+            "response": "Error: empty message. Please provide a query.",
+        }
+
     pack_name = state.get("pack", "private_bank")
     pack = PACK_CONFIGS.get(pack_name, PACK_CONFIGS["private_bank"])
 
@@ -102,8 +109,16 @@ def route_node(state: LimesState) -> dict:
 def approval_node(state: LimesState) -> dict:
     if state.get("needs_approval"):
         decision = interrupt({"type": "approval_required", "reason": "Frontier API requires human approval"})
+        if decision not in ("approve", "deny"):
+            decision = "deny"
         stamps = list(state.get("stamps", []))
         stamps.append({"stage": "approval", "status": decision, "detail": {}})
+        if decision == "deny":
+            return {
+                "approval_decision": decision,
+                "stamps": stamps,
+                "response": "Request denied: approval was not granted.",
+            }
         return {"approval_decision": decision, "stamps": stamps}
     return {}
 
@@ -141,6 +156,12 @@ def output_scan_node(state: LimesState) -> dict:
     return {"response": final_response, "stamps": stamps}
 
 
+def should_continue_after_classify(state: LimesState) -> str:
+    if state.get("classification") is None:
+        return "end"
+    return "leak_guard"
+
+
 def should_approve(state: LimesState) -> str:
     if state.get("needs_approval") and not state.get("approval_decision"):
         return "approval"
@@ -159,7 +180,7 @@ def build_graph() -> StateGraph:
     graph.add_node("output_scan", output_scan_node)
 
     graph.set_entry_point("classify")
-    graph.add_edge("classify", "leak_guard")
+    graph.add_conditional_edges("classify", should_continue_after_classify, {"leak_guard": "leak_guard", "end": END})
     graph.add_edge("leak_guard", "route")
     graph.add_edge("route", "planner")
     graph.add_edge("planner", "interpreter")

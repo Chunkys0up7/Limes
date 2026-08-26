@@ -176,6 +176,19 @@ async def copilot_run(request: Request):
     client_id = body.get("client_id", request.headers.get("x-limes-client-id"))
     matter_id = body.get("matter_id", request.headers.get("x-limes-matter-id"))
 
+    if not user_input or not user_input.strip():
+        async def _empty_error():
+            run_id = str(uuid.uuid4())
+            yield {
+                "event": "message",
+                "data": _agui_event(AguiEventType.RUN_STARTED, {"runId": run_id, "threadId": str(uuid.uuid4())}),
+            }
+            yield {
+                "event": "message",
+                "data": _agui_event(AguiEventType.RUN_FINISHED, {"runId": run_id, "error": "Empty message"}),
+            }
+        return EventSourceResponse(_empty_error())
+
     return EventSourceResponse(
         _graph_stream(request, user_input, user, pack, client_id, matter_id)
     )
