@@ -1,0 +1,112 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-limes}
+      POSTGRES_USER: ${POSTGRES_USER:-limes}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-limes_dev_only}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-limes}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  langfuse:
+    image: langfuse/langfuse:latest
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-limes}:${POSTGRES_PASSWORD:-limes_dev_only}@postgres:5432/langfuse
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-dev-secret-do-not-use-in-prod}
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost:3001}
+      SALT: dev-salt
+    ports:
+      - "3001:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  opa:
+    image: openpolicyagent/opa:latest
+    command:
+      - "run"
+      - "--server"
+      - "--addr=0.0.0.0:8181"
+      - "/policies"
+    ports:
+      - "8181:8181"
+    volumes:
+      - ./policy:/policies
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+
+  runtime:
+    build:
+      context: ./services/runtime
+      dockerfile: Dockerfile
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-limes}
+      POSTGRES_USER: ${POSTGRES_USER:-limes}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-limes_dev_only}
+      OPA_URL: http://opa:8181
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-phi3:mini}
+      LEAKGUARD_URL: http://leakguard:8001
+      LANGFUSE_HOST: http://langfuse:3000
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-pk-lf-dev}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-sk-lf-dev}
+      LIMES_ENV: ${LIMES_ENV:-development}
+      LIMES_LOG_LEVEL: ${LIMES_LOG_LEVEL:-info}
+      LIMES_ALLOW_FRONTIER: ${LIMES_ALLOW_FRONTIER:-0}
+      LIMES_TENANT: ${LIMES_TENANT:-poc-helvetia}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      opa:
+        condition: service_started
+      ollama:
+        condition: service_started
+
+  leakguard:
+    build:
+      context: ./services/leakguard
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+
+  web-crm:
+    build:
+      context: ./apps/host-crm
+      dockerfile: Dockerfile
+    environment:
+      NEXT_PUBLIC_RUNTIME_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - runtime
+
+  web-matter:
+    build:
+      context: ./apps/host-matter
+      dockerfile: Dockerfile
+    environment:
+      NEXT_PUBLIC_RUNTIME_URL: http://localhost:8000
+    ports:
+      - "3002:3002"
+    depends_on:
+      - runtime
+
+volumes:
+  pgdata:
+  ollama_models:

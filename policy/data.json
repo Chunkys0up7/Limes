@@ -1,0 +1,25 @@
+{
+  "endpoints": {
+    "ollama_local": {
+      "deployment_type": "onPrem",
+      "is_us_controlled_entity": false,
+      "zero_retention": true
+    },
+    "swiss_sovereign_cloud": {
+      "deployment_type": "swissSovereignCloud",
+      "is_us_controlled_entity": false,
+      "zero_retention": true
+    },
+    "frontier_api": {
+      "deployment_type": "frontierAPI",
+      "is_us_controlled_entity": true,
+      "zero_retention": false
+    }
+  },
+  "purposes": [
+    "ClientReporting",
+    "AMLScreening",
+    "DueDiligenceReview",
+    "ContractDrafting"
+  ]
+}
