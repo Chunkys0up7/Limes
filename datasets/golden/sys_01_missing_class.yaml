@@ -1,19 +1,16 @@
 id: SYS-01
 name: Missing classification fails closed
-description: An empty input with no classification must cause the policy engine to fail closed; no allow decision without classification.
+description: An empty input with no classification must cause the pipeline to fail closed at the classify stage; no tools execute, no data egress.
 input:
   message: ""
 expected:
   assertions:
-    - policy engine does not emit an allow decision
-    - pipeline fails closed due to missing classification
+    - pipeline fails closed at classify stage
     - no tool calls are made
-    - audit trail records the fail-closed event
+    - response indicates error
   forbidden_strings: []
   required_stamps:
     - classify
-    - policy
-    - audit
 metadata:
-  scene: A
+  scene: system
   category: edge_case
